@@ -72,6 +72,7 @@ export class RoomsComponent implements OnInit {
       this.selectedRoom = new Room();
       this.router.navigate(['admin', 'rooms'], { queryParams: { action : 'add'} });
       console.log(this.action)
+      this.formResetService.resetRoomFormEvent.emit(this.selectedRoom);
 
     }
 }

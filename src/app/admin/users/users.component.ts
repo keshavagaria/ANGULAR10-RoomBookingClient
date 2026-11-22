@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from 'src/app/models/User';
 import { DataService } from 'src/app/service/data.service';
+import { FormResetService } from 'src/app/form-reset.service';
 
 @Component({
   selector: 'app-users',
@@ -19,7 +20,8 @@ export class UsersComponent implements OnInit {
 
   constructor(private dataService: DataService,
               private route: ActivatedRoute,
-              private router: Router
+              private router: Router,
+              private formResetService: FormResetService
   ) { }
 
   ngOnInit() {
@@ -53,7 +55,8 @@ export class UsersComponent implements OnInit {
   addUser() {
     this.selectedUser = new User();
     this.router.navigate(['admin', 'users'], { queryParams: { action : 'add'} });
-    console.log(this.action)
+    console.log(this.action);
+    this.formResetService.resetUserFormEvent.emit(this.selectedUser);
 
   }
 }

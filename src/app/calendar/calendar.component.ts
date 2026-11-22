@@ -11,10 +11,10 @@ export class CalendarComponent implements OnInit {
   constructor(private dataService: DataService) { }
 
   ngOnInit() {
-    this.dataService.getUserById(13).subscribe(next => {
-      console.log(next);
-      console.log(typeof next);
-    });
+//     this.dataService.getUserById(13).subscribe(next => {
+//       console.log(next);
+//       console.log(typeof next);
+//     });
   }
 
 }

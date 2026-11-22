@@ -1,6 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit,OnDestroy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { FormResetService } from 'src/app/form-reset.service';
+import { Subscription } from 'rxjs';
 import { Layout, LayoutCapacity, Room } from 'src/app/models/Room';
 import { DataService } from 'src/app/service/data.service';
 
@@ -9,7 +11,7 @@ import { DataService } from 'src/app/service/data.service';
   templateUrl: './room-edit.component.html',
   styleUrls: ['./room-edit.component.css']
 })
-export class RoomEditComponent implements OnInit {
+export class RoomEditComponent implements OnInit,OnDestroy{
 
   @Input()
   room : Room | undefined;
@@ -18,6 +20,7 @@ export class RoomEditComponent implements OnInit {
   layoutEnum = Layout;
 
   roomForm : FormGroup;
+  resetRoomSubscription: Subscription
 
   // roomForm = new FormGroup({
   //   roomName: new FormControl('roomName'),
@@ -27,12 +30,20 @@ export class RoomEditComponent implements OnInit {
 
   constructor(private formBuilder: FormBuilder,
               private dataService: DataService,
-              private router: Router)
+              private router: Router,
+              private formResetService: FormResetService
+              )
  { }
 
   ngOnInit() {
 
       this.initiliazeForm();
+      this.resetRoomSubscription = this.formResetService.resetRoomFormEvent.subscribe(
+              room => {
+                this.room = room;
+                this.initiliazeForm();
+              }
+            );
 
   }
 
@@ -55,6 +66,11 @@ export class RoomEditComponent implements OnInit {
             this.roomForm.addControl(`layout${layout}`, this.formBuilder.control(initialCapacity));
       }
     }
+
+    ngOnDestroy(): void {
+        this.resetRoomSubscription.unsubscribe();
+      }
+
   onSubmit() {
     this.room.name = this.roomForm.controls['roomName'].value;
     this.room.location = this.roomForm.value['location'];

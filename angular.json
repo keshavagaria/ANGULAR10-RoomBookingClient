@@ -34,7 +34,7 @@
             ]
           },
           "configurations": {
-             "local": {
+            "local": {
               "fileReplacements": [
                 {
                   "replace": "src/app/service/data.service.ts",
@@ -82,7 +82,7 @@
             "production": {
               "browserTarget": "RoomBookingClient2:build:production"
             },
-             "local": {
+            "local": {
               "browserTarget": "RoomBookingClient2:build:local"
             }
           }
@@ -136,6 +136,10 @@
           }
         }
       }
-    }},
-  "defaultProject": "RoomBookingClient2"
+    }
+  },
+  "defaultProject": "RoomBookingClient2",
+  "cli": {
+    "analytics": "5c2d6307-430c-477c-8d2d-fe5855169f3c"
+  }
 }
