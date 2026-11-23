@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Room } from 'src/app/models/Room';
+import { DataService } from 'src/app/service/data.service.local';
 
 @Component({
   selector: 'app-room-detail',
@@ -14,7 +15,9 @@ export class RoomDetailComponent implements OnInit {
   room : Room | undefined;
   selectedRoom : Room | undefined;
 
-  constructor(private router : Router) { }
+  constructor(private router : Router,
+              private dataService: DataService
+  ) { }
 
   ngOnInit() {
   }
@@ -22,6 +25,14 @@ export class RoomDetailComponent implements OnInit {
   editRoom() {
     this.router.navigate(['admin', 'rooms'], { queryParams: { id: this.room.id, action : 'edit'} });
 
+}
+
+deleteRoom(){
+  this.dataService.deleteRoom(this.room.id).subscribe(
+    next => {
+      this.router.navigate(['admin','rooms']);
+    }
+  );
 }
 
 }
