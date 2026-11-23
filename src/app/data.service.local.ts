@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Layout, LayoutCapacity, Room } from '../models/Room';
-import { User } from '../models/User';
+import { Layout, LayoutCapacity, Room } from './models/Room';
+import { User } from './models/User';
 import { Observable, of } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { Booking } from './models/Booking';
+import { formatDate } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +13,7 @@ export class DataService {
 
  private rooms : Array<Room>;
  private users : Array<User>;
+ private bookings!: Array<Booking>;
 
  getRooms() : Observable<Array<Room>> {
      return of(this.rooms);
@@ -74,6 +77,50 @@ export class DataService {
      return of(newUser);
  }
 
+  getBookings(date:string) : Observable<Array<Booking>>{
+      return of(this.bookings.filter(b => b.date === date));
+    }
+
+    getBooking(id:number) : Observable<Booking>{
+       return of(this.bookings.find(b => b.id === id));
+     }
+
+
+      saveBooking(booking: Booking) : Observable<Booking>{
+           const existingBooking = this.bookings.find(b => b.id === booking.id);
+           if(existingBooking){
+             existingBooking.date = booking.date;
+             existingBooking.startTime = booking.startTime;
+             existingBooking.endTime = booking.endTime;
+             existingBooking.layout = booking.layout;
+             existingBooking.participants = booking.participants;
+             existingBooking.room = booking.room;
+             existingBooking.user = booking.user;
+             existingBooking.title = booking.title;
+           }
+           return of(existingBooking);
+       }
+
+         addBooking(newBooking: Booking) : Observable<Booking>{
+           let id = 0;
+           for(const booking of this.bookings){
+             if(id < booking.id){
+               id = booking.id;
+             }
+           }
+           newBooking.id = id + 1;
+           this.bookings.push(newBooking);
+           return of(newBooking);
+
+         }
+
+deleteBooking(id: number) : Observable<any>{
+    const booking = this.bookings.find(b => b.id === id);
+    this.bookings.splice(this.bookings.indexOf(booking),1);
+    return of(null);
+  }
+
+
   constructor() {
 
     console.log(environment.restUrl);
@@ -123,5 +170,32 @@ export class DataService {
     this.users.push(user1);
     this.users.push(user2);
     this.users.push(user3);
+
+     this.bookings = new Array<Booking>();
+
+        const booking1 = new Booking();
+        booking1.id = 1001;
+        booking1.room = room1;
+        booking1.user = user1;
+        booking1.layout = Layout.USHAPE;
+        booking1.title = 'Angular Training';
+        booking1.date = formatDate(new Date(), 'yyyy-MM-dd', 'en-US');
+        booking1.startTime = '10:00';
+        booking1.endTime = '17:00';
+        booking1.participants = 15;
+
+        const booking2 = new Booking();
+        booking2.id = 1002;
+        booking2.room = room2;
+        booking2.user = user2;
+        booking2.layout = Layout.THEATER;
+        booking2.title = 'React Workshop';
+        booking2.date = formatDate(new Date(), 'yyyy-MM-dd', 'en-US');
+        booking2.startTime = '10:00';
+        booking2.endTime = '17:00';
+        booking2.participants = 15;
+
+        this.bookings.push(booking1);
+        this.bookings.push(booking2);
  }
 }

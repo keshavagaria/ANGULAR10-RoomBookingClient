@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { FormResetService } from 'src/app/form-reset.service';
 import { Subscription } from 'rxjs';
 import { Layout, LayoutCapacity, Room } from 'src/app/models/Room';
-import { DataService } from 'src/app/service/data.service';
+import { DataService } from 'src/app/data.service';
 
 @Component({
   selector: 'app-room-edit',

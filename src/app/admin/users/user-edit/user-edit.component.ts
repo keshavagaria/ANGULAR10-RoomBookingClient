@@ -2,7 +2,7 @@ import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { User } from 'src/app/models/User';
 import { Subscription } from 'rxjs';
-import { DataService } from 'src/app/service/data.service';
+import { DataService } from 'src/app/data.service';
 import { FormResetService } from 'src/app/form-reset.service';
 
 @Component({

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from 'src/app/models/User';
-import { DataService } from 'src/app/service/data.service';
+import { DataService } from 'src/app/data.service';
 import { FormResetService } from 'src/app/form-reset.service';
 
 @Component({

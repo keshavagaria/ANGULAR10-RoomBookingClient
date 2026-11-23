@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Layout, LayoutCapacity, Room } from '../models/Room';
-import { User } from '../models/User';
+import { Layout, LayoutCapacity, Room } from './models/Room';
+import { User } from './models/User';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
@@ -67,4 +67,6 @@ export class DataService {
  getUserById(id: number) : Observable<User> {
     return this.httpClient.get<User>(`${environment.restUrl}/api/users/${id}`);
  }
+
+
 }

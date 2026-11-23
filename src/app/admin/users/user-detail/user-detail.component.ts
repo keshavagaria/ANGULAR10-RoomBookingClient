@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Room } from 'src/app/models/Room';
 import { User } from 'src/app/models/User';
-import { DataService } from 'src/app/service/data.service.local';
+import { DataService } from 'src/app/data.service.local';
 
 
 @Component({
